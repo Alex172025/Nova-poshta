@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Нова пошта - демо</title>
+<style>
+:root{--red:#da291c;--red2:#b81f14;--bg:#f2f2f4;--card:#fff;--tx:#1c1c1e;--mut:#8a8a8e;--line:#e5e5ea;--ok:#2fa84f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--mut:#98989f;--line:#38383a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--mut:#98989f;--line:#38383a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;max-width:480px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--red);z-index:20}
+header{background:var(--red);color:#fff;padding:14px 16px 18px;border-radius:0 0 22px 22px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.2px}
+.star{width:26px;height:26px;background:#fff;color:var(--red);border-radius:7px;display:grid;place-items:center;font-size:16px}
+header h1{font-size:24px;margin:14px 0 2px}
+header p{margin:0;opacity:.9;font-size:14px}
+main{padding:14px 14px 0}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card h3{margin:0 0 10px;font-size:17px}
+.search{display:flex;gap:8px;margin-top:14px}
+.search input{flex:1}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:12px;outline:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{border:0;background:var(--red);color:#fff;font:inherit;font-weight:700;border-radius:12px;padding:13px 16px;width:100%;cursor:pointer}
+.btn:active{background:var(--red2)}
+.btn.sec{background:var(--bg);color:var(--red)}
+.btn.sm{width:auto;padding:12px 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border-radius:16px;padding:14px;text-align:left;border:0;font:inherit;color:var(--tx);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tile b{display:block;margin-top:6px}.tile span{font-size:13px;color:var(--mut)}
+.ico{font-size:26px}
+.parcel{display:flex;gap:12px;align-items:center;cursor:pointer}
+.parcel .ico{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.parcel .m{flex:1;min-width:0}.parcel .t{font-weight:700}.parcel .s{font-size:13px;color:var(--mut)}
+.badge{font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;background:rgba(218,41,28,.12);color:var(--red);white-space:nowrap}
+.badge.ok{background:rgba(47,168,79,.15);color:var(--ok)}
+.tl{position:relative;margin:6px 0 0 6px}
+.st{position:relative;padding:0 0 18px 28px;color:var(--mut)}
+.st::before{content:"";position:absolute;left:5px;top:16px;bottom:-2px;width:2px;background:var(--line)}
+.st:last-child::before{display:none}
+.st i{position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.st.done{color:var(--tx)}.st.done i{background:var(--red)}.st.done::before{background:var(--red)}
+.st.cur i{box-shadow:0 0 0 5px rgba(218,41,28,.2)}
+.st b{display:block;font-size:15px}.st small{font-size:12px;color:var(--mut)}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.prog div{height:100%;background:var(--red);transition:width .5s}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv:last-child{border:0}.kv span:first-child{color:var(--mut)}.kv span:last-child{text-align:right}
+.ttn{font-size:20px;font-weight:800;letter-spacing:.5px}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button .ico{font-size:22px}nav button.on{color:var(--red);font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:24px 10px}
+.back{background:none;border:0;color:var(--red);font:inherit;font-weight:600;padding:0 0 10px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:30}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="star">★</div>Нова пошта</div>
+  <h1 id="hT">Привіт!</h1><p id="hS">Відправляйте та відстежуйте посилки</p>
+</header>
+<main id="app"></main>
+<nav>
+  <button data-t="home" class="on"><span class="ico">🏠</span>Головна</button>
+  <button data-t="new"><span class="ico">📦</span>Відправити</button>
+  <button data-t="list"><span class="ico">📋</span>Посилки</button>
+</nav>
+<script>
+var STEPS=["Відправлення створено","Прийнято у відділенні відправника","Прибуло до сортувального центру","Прямує до міста отримувача","Прибуло у відділення отримувача","Відправлення отримано"];
+var SUB=["Очікує передачі до відділення","Відділення №1, м. відправлення","Сортування та пакування в рейс","Магістральне перевезення","Можна забирати за номером телефону","Дякуємо, що обрали нас!"];
+var CITIES=["Київ","Львів","Одеса","Харків","Дніпро","Запоріжжя","Вінниця","Полтава","Чернігів","Івано-Франківськ"];
+var orders=[],tab="home",view=null;
+try{orders=JSON.parse(localStorage.getItem("np_orders")||"[]")}catch(e){orders=[]}
+function save(){try{localStorage.setItem("np_orders",JSON.stringify(orders))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function fmtT(ts){var d=new Date(ts);return d.toLocaleDateString("uk-UA",{day:"2-digit",month:"long"})+", "+d.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})}
+function fmtTTN(t){return t.replace(/(\d{2})(\d{4})(\d{4})(\d{4})(\d{4})/,"$1 $2 $3 $4 $5")}
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+function findT(q){q=q.replace(/\D/g,"");return orders.filter(function(o){return o.ttn===q})[0]}
+function price(w,c){return Math.round(60+w*9+c*0.02)}
+function card(o){var d=o.step===5;return '<div class="card parcel" onclick="openO(\''+o.ttn+'\')"><div class="ico">'+(d?"✅":"📦")+'</div><div class="m"><div class="t">'+fmtTTN(o.ttn)+'</div><div class="s">'+esc(o.fc)+" → "+esc(o.tc)+" · "+esc(o.desc)+'</div></div><span class="badge'+(d?" ok":"")+'">'+(d?"Отримано":"В дорозі")+'</span></div>'}
+
+function home(){
+  $("hT").textContent="Привіт!";$("hS").textContent="Відправляйте та відстежуйте посилки";
+  var h='<div class="card"><h3>Відстежити посилку</h3><div class="search"><input id="q" inputmode="numeric" placeholder="Номер ЕН (20 цифр)"><button class="btn sm" onclick="go()">Знайти</button></div></div>';
+  h+='<div class="grid"><button class="tile" onclick="sw(\'new\')"><div class="ico">📦</div><b>Створити відправлення</b><span>Нова експрес-накладна</span></button><button class="tile" onclick="sw(\'list\')"><div class="ico">🚚</div><b>Мої посилки</b><span>'+orders.length+' відправлень</span></button></div>';
+  h+='<h3 style="margin:18px 4px 10px">Останнє відправлення</h3>';
+  h+=orders.length?card(orders[0]):'<div class="card empty">Поки немає відправлень.<br>Створіть перше!</div>';
+  $("app").innerHTML=h;
+}
+function go(){var o=findT($("q").value);if(!o){toast("Посилку з таким номером не знайдено");return}openO(o.ttn)}
+function openO(t){view=t;render()}
+function sw(t){tab=t;view=null;document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});render();scrollTo(0,0)}
+
+function form(){
+  $("hT").textContent="Нове відправлення";$("hS").textContent="Експрес-накладна";
+  var opt=CITIES.map(function(c){return "<option>"+c+"</option>"}).join("");
+  var h='<div class="card"><h3>Відправник</h3><label>ПІБ</label><input id="fn" placeholder="Прізвище Ім’я"><label>Телефон</label><input id="fp" type="tel" placeholder="+380"><label>Місто</label><select id="fc">'+opt+'</select></div>';
+  h+='<div class="card"><h3>Отримувач</h3><label>ПІБ</label><input id="tn" placeholder="Прізвище Ім’я"><label>Телефон</label><input id="tp" type="tel" placeholder="+380"><label>Місто</label><select id="tc">'+opt+'</select><label>Відділення</label><select id="tb">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return "<option>Відділення №"+n+"</option>"}).join("")+'</select></div>';
+  h+='<div class="card"><h3>Посилка</h3><label>Опис вмісту</label><input id="ds" placeholder="Наприклад, книги"><div class="row"><div><label>Вага, кг</label><input id="wt" type="number" inputmode="decimal" value="1" min="0.1" step="0.1"></div><div><label>Оголошена вартість, грн</label><input id="cs" type="number" inputmode="numeric" value="500" min="0"></div></div><label>Платник</label><select id="py"><option>Отримувач</option><option>Відправник</option></select><div class="sum" style="margin-top:16px"><span>Вартість доставки</span><span id="pr"></span></div><button class="btn" onclick="create()">Створити накладну</button><button class="btn sec" style="margin-top:8px" onclick="demo()">Заповнити для відео</button></div>';
+  $("app").innerHTML=h;
+  var up=function(){$("pr").textContent=price(+$("wt").value||0,+$("cs").value||0)+" грн"};
+  $("wt").oninput=up;$("cs").oninput=up;up();
+}
+function demo(){$("fn").value="Костенко Олександр";$("fp").value="+380 67 123 45 67";$("fc").value="Київ";$("tn").value="Петренко Ірина";$("tp").value="+380 50 765 43 21";$("tc").value="Львів";$("tb").value="Відділення №5";$("ds").value="Подарунок";$("wt").value="2";$("cs").value="1500";$("wt").oninput()}
+function create(){
+  var v=function(i){return $(i).value.trim()};
+  if(!v("fn")||!v("tn")||!v("ds")){toast("Заповніть ПІБ та опис вмісту");return}
+  var t="59000"+String(Math.floor(Math.random()*1e15)).padStart(15,"0");
+  var w=+v("wt")||1,c=+v("cs")||0;
+  orders.unshift({ttn:t,fn:v("fn"),fp:v("fp"),fc:v("fc"),tn:v("tn"),tp:v("tp"),tc:v("tc"),tb:v("tb"),desc:v("ds"),w:w,c:c,py:v("py"),pr:price(w,c),step:0,times:[Date.now()]});
+  save();toast("Накладну створено");sw("list");openO(t);
+}
+function list(){
+  $("hT").textContent="Мої посилки";$("hS").textContent="Усі відправлення";
+  $("app").innerHTML=orders.length?orders.map(card).join(""):'<div class="card empty">Список порожній</div>';
+}
+function detail(){
+  var o=findT(view);if(!o){view=null;return render()}
+  $("hT").textContent="Відстеження";$("hS").textContent="Статус відправлення";
+  var tl=STEPS.map(function(s,i){var cls=i<=o.step?"done":"";if(i===o.step)cls+=" cur";return '<div class="st '+cls+'"><i></i><b>'+s+'</b><small>'+(i<=o.step?fmtT(o.times[i])+" · ":"")+SUB[i]+'</small></div>'}).join("");
+  var pct=Math.round(o.step/5*100);
+  var h='<button class="back" onclick="view=null;render()">‹ Назад</button>';
+  h+='<div class="card"><div style="color:var(--mut);font-size:13px">Номер експрес-накладної</div><div class="ttn">'+fmtTTN(o.ttn)+'</div><div class="prog"><div style="width:'+pct+'%"></div></div><span class="badge'+(o.step===5?" ok":"")+'">'+STEPS[o.step]+'</span></div>';
+  h+='<div class="card"><h3>Історія руху</h3><div class="tl">'+tl+'</div></div>';
+  h+='<div class="card"><h3>Деталі</h3><div class="kv"><span>Відправник</span><span>'+esc(o.fn)+", "+esc(o.fc)+'</span></div><div class="kv"><span>Отримувач</span><span>'+esc(o.tn)+'</span></div><div class="kv"><span>Куди</span><span>'+esc(o.tc)+", "+esc(o.tb)+'</span></div><div class="kv"><span>Вміст</span><span>'+esc(o.desc)+'</span></div><div class="kv"><span>Вага</span><span>'+o.w+' кг</span></div><div class="kv"><span>Оголошена вартість</span><span>'+o.c+' грн</span></div><div class="kv"><span>Платник</span><span>'+esc(o.py)+'</span></div><div class="kv"><span>Доставка</span><span>'+o.pr+' грн</span></div></div>';
+  h+=o.step<5?'<button class="btn" onclick="adv(\''+o.ttn+'\')">Наступний статус (для відео)</button>':'<button class="btn sec" onclick="reset(\''+o.ttn+'\')">Почати спочатку</button>';
+  h+='<button class="btn sec" style="margin-top:8px" onclick="del(\''+o.ttn+'\')">Видалити відправлення</button>';
+  $("app").innerHTML=h;
+}
+function adv(t){var o=findT(t);if(o.step<5){o.step++;o.times[o.step]=Date.now();save();render();scrollTo(0,0)}}
+function reset(t){var o=findT(t);o.step=0;o.times=[Date.now()];save();render()}
+function del(t){orders=orders.filter(function(o){return o.ttn!==t});save();view=null;render()}
+function render(){if(view)return detail();if(tab==="home")home();else if(tab==="new")form();else list()}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){sw(b.dataset.t)}});
+render();
+</script>
+</body>
+</html>
